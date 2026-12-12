@@ -1,0 +1,282 @@
+blueprint:
+  name: Shelly 4-Button ZHA Remote
+  description: Automate your Shelly 4-Button remote using ZHA events.
+  domain: automation
+  input:
+    remote:
+      name: Remote
+      description: Select the Shelly Remote to use
+      selector:
+        device:
+          integration: zha
+          manufacturer: Shelly
+
+    # --- BUTTON 1 INPUTS ---
+    button_1_press:
+      name: Button 1 - Single Press
+      default: []
+      selector:
+        action: {}
+    button_1_double_press:
+      name: Button 1 - Double Press
+      default: []
+      selector:
+        action: {}
+    button_1_triple_press:
+      name: Button 1 - Triple Press
+      default: []
+      selector:
+        action: {}
+    button_1_long_press:
+      name: Button 1 - Long Press
+      default: []
+      selector:
+        action: {}
+    button_1_long_double_press:
+      name: Button 1 - Long Double Press
+      default: []
+      selector:
+        action: {}
+    button_1_long_triple_press:
+      name: Button 1 - Long Triple Press
+      default: []
+      selector:
+        action: {}
+
+    # --- BUTTON 2 INPUTS ---
+    button_2_press:
+      name: Button 2 - Single Press
+      default: []
+      selector:
+        action: {}
+    button_2_double_press:
+      name: Button 2 - Double Press
+      default: []
+      selector:
+        action: {}
+    button_2_triple_press:
+      name: Button 2 - Triple Press
+      default: []
+      selector:
+        action: {}
+    button_2_long_press:
+      name: Button 2 - Long Press
+      default: []
+      selector:
+        action: {}
+    button_2_long_double_press:
+      name: Button 2 - Long Double Press
+      default: []
+      selector:
+        action: {}
+    button_2_long_triple_press:
+      name: Button 2 - Long Triple Press
+      default: []
+      selector:
+        action: {}
+
+    # --- BUTTON 3 INPUTS ---
+    button_3_press:
+      name: Button 3 - Single Press
+      default: []
+      selector:
+        action: {}
+    button_3_double_press:
+      name: Button 3 - Double Press
+      default: []
+      selector:
+        action: {}
+    button_3_triple_press:
+      name: Button 3 - Triple Press
+      default: []
+      selector:
+        action: {}
+    button_3_long_press:
+      name: Button 3 - Long Press
+      default: []
+      selector:
+        action: {}
+    button_3_long_double_press:
+      name: Button 3 - Long Double Press
+      default: []
+      selector:
+        action: {}
+    button_3_long_triple_press:
+      name: Button 3 - Long Triple Press
+      default: []
+      selector:
+        action: {}
+
+    # --- BUTTON 4 INPUTS ---
+    button_4_press:
+      name: Button 4 - Single Press
+      default: []
+      selector:
+        action: {}
+    button_4_double_press:
+      name: Button 4 - Double Press
+      default: []
+      selector:
+        action: {}
+    button_4_triple_press:
+      name: Button 4 - Triple Press
+      default: []
+      selector:
+        action: {}
+    button_4_long_press:
+      name: Button 4 - Long Press
+      default: []
+      selector:
+        action: {}
+    button_4_long_double_press:
+      name: Button 4 - Long Double Press
+      default: []
+      selector:
+        action: {}
+    button_4_long_triple_press:
+      name: Button 4 - Long Triple Press
+      default: []
+      selector:
+        action: {}
+
+mode: restart
+max_exceeded: silent
+
+trigger:
+  - platform: event
+    event_type: zha_event
+    event_data:
+      device_id: !input remote
+
+action:
+  - variables:
+      command: "{{ trigger.event.data.command }}"
+      args: "{{ trigger.event.data.args }}"
+      endpoint: "{{ trigger.event.data.endpoint_id }}"
+
+  - choose:
+      # --- BUTTON 1 LOGIC ---
+      - conditions:
+          - "{{ endpoint == 1 }}"
+          - "{{ command == 'on' }}"
+        sequence: !input button_1_press
+      
+      - conditions:
+          - "{{ command == 'recall' }}"
+          - "{{ args == [1, 1, 10] }}"
+        sequence: !input button_1_double_press
+      
+      - conditions:
+          - "{{ command == 'recall' }}"
+          - "{{ args == [1, 2, 10] }}"
+        sequence: !input button_1_triple_press
+      
+      - conditions:
+          - "{{ command == 'recall' }}"
+          - "{{ args == [1, 11, 10] }}"
+        sequence: !input button_1_long_press
+
+      - conditions:
+          - "{{ command == 'recall' }}"
+          - "{{ args == [1, 12, 10] }}"
+        sequence: !input button_1_long_double_press
+
+      - conditions:
+          - "{{ command == 'recall' }}"
+          - "{{ args == [1, 13, 10] }}"
+        sequence: !input button_1_long_triple_press
+
+      # --- BUTTON 2 LOGIC ---
+      - conditions:
+          - "{{ endpoint == 1 }}"
+          - "{{ command == 'off' }}"
+        sequence: !input button_2_[2
+      
+      - conditions:
+          - "{{ command == 'recall' }}"
+          - "{{ args == [2, 1, 10] }}"
+        sequence: !input button_2_double_press
+      
+      - conditions:
+          - "{{ command == 'recall' }}"
+          - "{{ args == [2, 2, 10] }}"
+        sequence: !input button_2_triple_press
+      
+      - conditions:
+          - "{{ command == 'recall' }}"
+          - "{{ args == [2, 11, 10] }}"
+        sequence: !input button_2_long_press
+
+      - conditions:
+          - "{{ command == 'recall' }}"
+          - "{{ args == [2, 12, 10] }}"
+        sequence: !input button_2_long_double_press
+
+      - conditions:
+          - "{{ command == 'recall' }}"
+          - "{{ args == [2, 13, 10] }}"
+        sequence: !input button_2_long_triple_press
+
+
+      # --- BUTTON 3 LOGIC ---
+      - conditions:
+          - "{{ endpoint == 2 }}"
+          - "{{ command == 'on' }}"
+        sequence: !input button_3_[2
+
+      - conditions:
+          - "{{ command == 'recall' }}"
+          - "{{ args == [3, 1, 10] }}"
+        sequence: !input button_3_double_press
+      
+      - conditions:
+          - "{{ command == 'recall' }}"
+          - "{{ args == [3, 2, 10] }}"
+        sequence: !input button_3_triple_press
+      
+      - conditions:
+          - "{{ command == 'recall' }}"
+          - "{{ args == [3, 11, 10] }}"
+        sequence: !input button_3_long_press
+
+      - conditions:
+          - "{{ command == 'recall' }}"
+          - "{{ args == [3, 12, 10] }}"
+        sequence: !input button_3_long_double_press
+
+      - conditions:
+          - "{{ command == 'recall' }}"
+          - "{{ args == [3, 13, 10] }}"
+        sequence: !input button_3_long_triple_press
+
+
+      # --- BUTTON 4 LOGIC ---
+      - conditions:
+          - "{{ endpoint == 2 }}"
+          - "{{ command == 'off' }}"
+        sequence: !input button_4_[2
+
+      - conditions:
+          - "{{ command == 'recall' }}"
+          - "{{ args == [4, 1, 10] }}"
+        sequence: !input button_2_double_press
+      
+      - conditions:
+          - "{{ command == 'recall' }}"
+          - "{{ args == [4, 2, 10] }}"
+        sequence: !input button_2_triple_press
+      
+      - conditions:
+          - "{{ command == 'recall' }}"
+          - "{{ args == [4, 11, 10] }}"
+        sequence: !input button_2_long_press
+
+      - conditions:
+          - "{{ command == 'recall' }}"
+          - "{{ args == [4, 12, 10] }}"
+        sequence: !input button_2_long_double_press
+
+      - conditions:
+          - "{{ command == 'recall' }}"
+          - "{{ args == [4, 13, 10] }}"
+        sequence: !input button_2_long_triple_press
