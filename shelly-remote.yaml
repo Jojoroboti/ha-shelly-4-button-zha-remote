@@ -1,11 +1,11 @@
 blueprint:
-  name: Shelly 4-Button ZHA Remote
+  name: 4-Button Shelly Remote ZigBee
   description: Automate your Shelly 4-Button remote using ZHA events.
   domain: automation
   input:
     remote:
       name: Remote
-      description: Select the Shelly Remote to use
+      description: Select the Shelly Wall Switch to use
       selector:
         device:
           integration: zha
@@ -190,7 +190,7 @@ action:
       - conditions:
           - "{{ endpoint == 1 }}"
           - "{{ command == 'off' }}"
-        sequence: !input button_2_[2
+        sequence: !input button_2_press
       
       - conditions:
           - "{{ command == 'recall' }}"
@@ -222,7 +222,7 @@ action:
       - conditions:
           - "{{ endpoint == 2 }}"
           - "{{ command == 'on' }}"
-        sequence: !input button_3_[2
+        sequence: !input button_3_press
 
       - conditions:
           - "{{ command == 'recall' }}"
@@ -254,29 +254,29 @@ action:
       - conditions:
           - "{{ endpoint == 2 }}"
           - "{{ command == 'off' }}"
-        sequence: !input button_4_[2
+        sequence: !input button_4_press
 
       - conditions:
           - "{{ command == 'recall' }}"
           - "{{ args == [4, 1, 10] }}"
-        sequence: !input button_2_double_press
+        sequence: !input button_4_double_press
       
       - conditions:
           - "{{ command == 'recall' }}"
           - "{{ args == [4, 2, 10] }}"
-        sequence: !input button_2_triple_press
+        sequence: !input button_4_triple_press
       
       - conditions:
           - "{{ command == 'recall' }}"
           - "{{ args == [4, 11, 10] }}"
-        sequence: !input button_2_long_press
+        sequence: !input button_4_long_press
 
       - conditions:
           - "{{ command == 'recall' }}"
           - "{{ args == [4, 12, 10] }}"
-        sequence: !input button_2_long_double_press
+        sequence: !input button_4_long_double_press
 
       - conditions:
           - "{{ command == 'recall' }}"
           - "{{ args == [4, 13, 10] }}"
-        sequence: !input button_2_long_triple_press
+        sequence: !input button_4_long_triple_press
